@@ -1,135 +1,429 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Aphiwe ♡</title>
 
-    <title>My Personal Website</title>
+<style>
+:root {
+    --navy: #06152e;
+    --deep: #102b50;
+    --blue: #376b9c;
+    --light: #a9d6f5;
+    --pale: #d9efff;
+    --white: #ffffff;
+}
 
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-        body {
-            font-family: Arial, sans-serif;
-            background: #fff0f5;
-            color: #49343e;
-        }
+html {
+    scroll-behavior: smooth;
+}
 
-        header {
-            background: #e9a8c1;
-            padding: 25px;
-            text-align: center;
-        }
+body {
+    font-family: Georgia, serif;
+    background: linear-gradient(160deg, var(--navy), var(--deep), #183e67);
+    color: var(--white);
+    overflow-x: hidden;
+    text-align: center;
+}
 
-        header h1 {
-            color: white;
-            font-size: 32px;
-        }
+section {
+    padding: 85px 20px;
+    position: relative;
+}
 
-        nav {
-            background: white;
-            padding: 18px;
-            text-align: center;
-        }
+h1, h2 {
+    color: var(--pale);
+    margin-bottom: 22px;
+}
 
-        nav a {
-            color: #bd668b;
-            text-decoration: none;
-            margin: 15px;
-            font-weight: bold;
-        }
+p {
+    line-height: 1.8;
+}
 
-        .hero {
-            text-align: center;
-            padding: 90px 20px;
-        }
+button {
+    cursor: pointer;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 24px;
+    background: var(--light);
+    color: var(--navy);
+    font-size: 15px;
+    margin: 12px;
+    transition: 0.3s;
+}
 
-        .hero h2 {
-            font-size: 42px;
-            color: #bd668b;
-            margin-bottom: 20px;
-        }
+button:hover {
+    transform: scale(1.06);
+    background: var(--pale);
+}
 
-        .hero p {
-            font-size: 18px;
-            line-height: 1.7;
-        }
+.card {
+    background: rgba(169, 214, 245, 0.09);
+    border: 1px solid rgba(169, 214, 245, 0.4);
+    border-radius: 20px;
+    padding: 25px;
+    margin: 15px auto;
+    max-width: 600px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
 
-        .about {
-            background: white;
-            padding: 60px 20px;
-            text-align: center;
-        }
+.hero {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: radial-gradient(circle, #183e67, var(--navy));
+}
 
-        .about h2 {
-            color: #bd668b;
-            margin-bottom: 20px;
-        }
+.hero h1 {
+    font-size: clamp(2.5rem, 8vw, 5rem);
+}
 
-        .about p {
-            max-width: 600px;
-            margin: auto;
-            line-height: 1.8;
-        }
+.hero p {
+    color: var(--light);
+    font-size: 19px;
+}
 
-        footer {
-            background: #e9a8c1;
-            color: white;
-            text-align: center;
-            padding: 20px;
-        }
+.big-heart {
+    font-size: 65px;
+    animation: pulse 1.5s infinite;
+    margin: 20px;
+}
 
-        @media (max-width: 600px) {
-            .hero h2 {
-                font-size: 30px;
-            }
+@keyframes pulse {
+    50% { transform: scale(1.2); }
+}
 
-            nav a {
-                margin: 6px;
-            }
-        }
-    </style>
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+
+.gallery img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 18px;
+    border: 2px solid var(--light);
+}
+
+.memory {
+    cursor: pointer;
+    max-width: 350px;
+    min-height: 150px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.memory .answer {
+    display: none;
+    color: var(--pale);
+    margin-top: 15px;
+}
+
+.memory.open .answer {
+    display: block;
+}
+
+.letter {
+    max-width: 650px;
+    margin: auto;
+}
+
+#letterText {
+    display: none;
+    margin-top: 25px;
+    color: var(--pale);
+}
+
+.countdown {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.time-box {
+    background: rgba(169, 214, 245, 0.12);
+    border: 1px solid var(--light);
+    border-radius: 15px;
+    padding: 20px;
+    min-width: 85px;
+}
+
+.time-box span {
+    display: block;
+    font-size: 28px;
+    color: var(--light);
+}
+
+.cake {
+    font-size: 100px;
+    margin: 20px;
+}
+
+#surpriseText {
+    display: none;
+    font-size: 22px;
+    color: var(--pale);
+    margin-top: 25px;
+}
+
+footer {
+    padding: 30px;
+    color: var(--light);
+}
+
+.floating {
+    position: fixed;
+    bottom: -30px;
+    pointer-events: none;
+    animation: floatUp 7s linear forwards;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+</style>
 </head>
 
 <body>
 
-    <header>
-        <h1>My Personal Website</h1>
-    </header>
+<section class="hero">
+    <p>A little something made just for you...</p>
+    <div class="big-heart">♡</div>
+    <h1>Happy Birthday, Aphiwe</h1>
+    <p>To someone who makes the world a little more beautiful.</p>
+    <button onclick="document.getElementById('welcome').scrollIntoView()">
+        Open your surprise ♡
+    </button>
+</section>
 
-    <nav>
-        <a href="#home">Home</a>
-        <a href="#about">About Me</a>
-    </nav>
-
-    <section class="hero" id="home">
-        <h2>Welcome to My World ♡</h2>
-
+<section id="welcome">
+    <h2>For You, Aphiwe 💙</h2>
+    <div class="card">
         <p>
-            A little space on the internet to express myself,
-            share my interests and showcase who I am.
+            Today is all about celebrating you.
+            I wanted to create something special,
+            something you could come back to whenever
+            you needed a little reminder of how wonderful you are.
         </p>
-    </section>
+    </div>
+</section>
 
-    <section class="about" id="about">
-        <h2>About Me</h2>
+<section>
+    <h2>Your Birthday Countdown</h2>
+    <p>Counting down to your special day ♡</p>
 
-        <p>
-            Hello! Welcome to my personal website.
-            This is where I can share my interests,
-            experiences, goals and everything that makes
-            me who I am.
-        </p>
-    </section>
+    <div class="countdown">
+        <div class="time-box"><span id="days">00</span>Days</div>
+        <div class="time-box"><span id="hours">00</span>Hours</div>
+        <div class="time-box"><span id="minutes">00</span>Minutes</div>
+        <div class="time-box"><span id="seconds">00</span>Seconds</div>
+    </div>
+    <p id="countdownMessage" style="margin-top:20px;"></p>
+</section>
 
-    <footer>
-        <p>Made with love ♡</p>
-    </footer>
+<section>
+    <h2>A Few Little Memories 📸</h2>
+    <p>Some moments worth keeping close.</p>
+
+    <div class="gallery">
+        <div>
+            <img src="images/photo1.jpg" alt="Our memory 1">
+            <p>Memory number one ♡</p>
+        </div>
+        <div>
+            <img src="images/photo2.jpg" alt="Our memory 2">
+            <p>A favourite moment</p>
+        </div>
+        <div>
+            <img src="images/photo3.jpg" alt="Our memory 3">
+            <p>One to remember</p>
+        </div>
+        <div>
+            <img src="images/photo4.jpg" alt="Our memory 4">
+            <p>And many more to come</p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Little Things I Appreciate About You</h2>
+    <p>Tap each card to reveal something special.</p>
+
+    <div class="memory card" onclick="this.classList.toggle('open')">
+        <h3>Your smile ♡</h3>
+        <p class="answer">It has a way of making an ordinary day feel special.</p>
+    </div>
+
+    <div class="memory card" onclick="this.classList.toggle('open')">
+        <h3>Your personality ✨</h3>
+        <p class="answer">There is something about you that makes you unforgettable.</p>
+    </div>
+
+    <div class="memory card" onclick="this.classList.toggle('open')">
+        <h3>Simply being you 💙</h3>
+        <p class="answer">You deserve to be celebrated exactly as you are.</p>
+    </div>
+</section>
+
+<section>
+    <h2>A Secret Letter 💌</h2>
+    <div class="letter card">
+        <p>There is something I wanted you to read...</p>
+        <button onclick="toggleLetter()">Open your letter</button>
+
+        <div id="letterText">
+            <p>
+                Dear Aphiwe,<br><br>
+                I hope this birthday brings you happiness,
+                laughter and everything your heart has been wishing for.
+                You deserve beautiful moments, exciting opportunities
+                and reasons to smile every single day.<br><br>
+                I hope you never forget how special you are.
+                Happy Birthday. 💙<br><br>
+                With love ♡
+            </p>
+        </div>
+    </div>
+</section>
+
+<section>
+    <h2>Make a Birthday Wish 🎂</h2>
+    <p>Close your eyes, make a wish and blow out your candles.</p>
+
+    <div class="cake" id="cake">🎂</div>
+    <button onclick="blowCandles()">Blow out the candles ♡</button>
+    <p id="wishMessage"></p>
+</section>
+
+<section>
+    <h2>One Last Surprise...</h2>
+    <p>There is something else I want you to see.</p>
+    <button onclick="revealSurprise()">Reveal your surprise 💙</button>
+
+    <div id="surpriseText">
+        Happy Birthday, Aphiwe! ♡<br><br>
+        May this new chapter of your life be filled with
+        love, laughter, success and unforgettable memories.
+        You deserve the very best.
+        <br><br>
+        Here's to you. 💙
+    </div>
+</section>
+
+<section>
+    <h2>A Song For You 🎵</h2>
+    <p>Press play and enjoy your little birthday soundtrack.</p>
+    <button onclick="toggleMusic()" id="musicButton">▶ Play music</button>
+    <audio id="music" loop>
+        <source src="music/song.mp3" type="audio/mpeg">
+    </audio>
+</section>
+
+<footer>
+    Made with love, just for Aphiwe ♡
+    <br>December 4, 2026
+</footer>
+
+<script>
+const birthday = new Date(2026, 11, 4, 0, 0, 0);
+
+function updateCountdown() {
+    const now = new Date();
+    const difference = birthday - now;
+
+    if (difference <= 0) {
+        document.getElementById("days").textContent = "00";
+        document.getElementById("hours").textContent = "00";
+        document.getElementById("minutes").textContent = "00";
+        document.getElementById("seconds").textContent = "00";
+        document.getElementById("countdownMessage").textContent =
+            "It's your special day! Happy Birthday, Aphiwe! 💙";
+        return;
+    }
+
+    document.getElementById("days").textContent =
+        Math.floor(difference / (1000 * 60 * 60 * 24));
+
+    document.getElementById("hours").textContent =
+        Math.floor((difference / (1000 * 60 * 60)) % 24);
+
+    document.getElementById("minutes").textContent =
+        Math.floor((difference / (1000 * 60)) % 60);
+
+    document.getElementById("seconds").textContent =
+        Math.floor((difference / 1000) % 60);
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+function toggleLetter() {
+    const letter = document.getElementById("letterText");
+    letter.style.display =
+        letter.style.display === "block" ? "none" : "block";
+}
+
+function blowCandles() {
+    document.getElementById("cake").textContent = "🍰";
+    document.getElementById("wishMessage").textContent =
+        "Your wish is now on its way to the universe! ✨";
+}
+
+function revealSurprise() {
+    document.getElementById("surpriseText").style.display = "block";
+}
+
+function toggleMusic() {
+    const music = document.getElementById("music");
+    const button = document.getElementById("musicButton");
+
+    if (music.paused) {
+        music.play();
+        button.textContent = "❚❚ Pause music";
+    } else {
+        music.pause();
+        button.textContent = "▶ Play music";
+    }
+}
+
+function createFloating() {
+    const item = document.createElement("div");
+    item.className = "floating";
+    item.textContent = Math.random() > 0.5 ? "♡" : "✦";
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (15 + Math.random() * 20) + "px";
+    item.style.color = "#A9D6F5";
+
+    document.body.appendChild(item);
+
+    setTimeout(() => item.remove(), 7000);
+}
+
+setInterval(createFloating, 900);
+</script>
 
 </body>
 </html>
+```
