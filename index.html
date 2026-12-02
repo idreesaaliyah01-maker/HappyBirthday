@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -31,25 +30,25 @@ html {
 }
 
 body {
-    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-family: Georgia, "Times New Roman", serif;
     background: linear-gradient(160deg, var(--navy), var(--deep), #183e67);
     color: var(--white);
     overflow-x: hidden;
     text-align: center;
     font-size: 19px;
+    line-height: 1.75;
 }
 
 section {
-    padding: 85px 20px;
+    padding: 80px 20px;
     position: relative;
 }
 
-/* ONLY HEADINGS ARE CURSIVE */
-
 h1, h2, h3 {
-    font-family: 'Dancing Script', cursive;
+    font-family: "Dancing Script", cursive;
     font-weight: 600;
     color: var(--pale);
+    line-height: 1.25;
 }
 
 h1 {
@@ -68,7 +67,6 @@ h3 {
 
 p {
     line-height: 1.8;
-    font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 button {
@@ -78,17 +76,24 @@ button {
     padding: 13px 24px;
     background: var(--light);
     color: var(--navy);
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 18px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 17px;
+    font-weight: 600;
     margin: 12px;
     transition: 0.3s;
     box-shadow: 0 0 15px rgba(169,214,245,0.15);
 }
 
 button:hover {
-    transform: translateY(-4px) scale(1.05);
+    transform: translateY(-3px);
     background: var(--pale);
     box-shadow: 0 0 22px rgba(169,214,245,0.5);
+}
+
+button:focus-visible,
+.memory:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 4px;
 }
 
 .card {
@@ -97,7 +102,7 @@ button:hover {
     border-radius: 20px;
     padding: 25px;
     margin: 15px auto;
-    max-width: 600px;
+    max-width: 650px;
     box-shadow: 0 8px 30px rgba(0,0,0,0.2);
     backdrop-filter: blur(5px);
     transition: 0.35s;
@@ -108,7 +113,7 @@ button:hover {
     box-shadow: 0 0 22px rgba(169,214,245,0.2);
 }
 
-/* HERO */
+/* WELCOME */
 
 .hero {
     min-height: 100vh;
@@ -122,11 +127,7 @@ button:hover {
 
 .hero p {
     color: var(--light);
-    font-size: 22px;
-}
-
-.hero h1 {
-    animation: titleFloat 4s ease-in-out infinite;
+    font-size: 21px;
 }
 
 .big-heart {
@@ -136,17 +137,12 @@ button:hover {
 }
 
 @keyframes pulse {
-    50% { transform: scale(1.2); }
+    50% { transform: scale(1.15); }
 }
 
 @keyframes heartGlow {
     from { text-shadow: 0 0 8px var(--light); }
     to { text-shadow: 0 0 30px #fff, 0 0 45px var(--light); }
-}
-
-@keyframes titleFloat {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-9px); }
 }
 
 /* GLOWING WORDS */
@@ -159,9 +155,7 @@ button:hover {
 }
 
 @keyframes wordGlow {
-    from {
-        text-shadow: 0 0 4px var(--light);
-    }
+    from { text-shadow: 0 0 4px var(--light); }
     to {
         text-shadow: 0 0 10px var(--light),
                      0 0 22px #7dc5ff,
@@ -174,7 +168,24 @@ button:hover {
     50% { transform: translateY(-4px); }
 }
 
-/* GALLERY */
+/* MUSIC */
+
+.music-card {
+    max-width: 650px;
+    margin: 28px auto 0;
+}
+
+.music-card audio {
+    display: block;
+    width: 100%;
+    margin: 20px auto 0;
+}
+
+.music-card p {
+    color: var(--pale);
+}
+
+/* PHOTO GALLERY */
 
 .gallery {
     display: grid;
@@ -192,7 +203,7 @@ button:hover {
 }
 
 .gallery div:hover {
-    transform: translateY(-8px);
+    transform: translateY(-6px);
 }
 
 .gallery img {
@@ -206,14 +217,14 @@ button:hover {
 }
 
 .gallery img:hover {
-    transform: scale(1.04);
+    transform: scale(1.03);
     box-shadow: 0 0 25px rgba(169,214,245,0.65);
 }
 
 .gallery p {
     color: var(--pale);
     padding-top: 10px;
-    font-size: 19px;
+    font-size: 18px;
 }
 
 /* MEMORY CARDS */
@@ -243,7 +254,7 @@ button:hover {
     background: rgba(169,214,245,0.2);
 }
 
-/* LETTER */
+/* SECRET LETTER */
 
 .letter {
     max-width: 650px;
@@ -258,8 +269,7 @@ button:hover {
 }
 
 #letterText p {
-    font-family: 'Cormorant Garamond', Georgia, serif;
-    font-size: 20px;
+    font-size: 19px;
     line-height: 1.9;
 }
 
@@ -284,7 +294,7 @@ button:hover {
 }
 
 .time-box:hover {
-    transform: translateY(-5px);
+    transform: translateY(-4px);
     box-shadow: 0 0 20px rgba(169,214,245,0.3);
 }
 
@@ -292,9 +302,10 @@ button:hover {
     display: block;
     font-size: 28px;
     color: var(--light);
+    font-weight: 700;
 }
 
-/* CAKE */
+/* BIRTHDAY CAKE */
 
 .cake-area {
     margin: 35px auto 20px;
@@ -332,15 +343,92 @@ button:hover {
     to { transform: rotate(5deg); }
 }
 
-/* SURPRISE */
+/* OPEN-WHEN LETTERS */
+
+.open-when {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.open-when button {
+    width: min(100%, 420px);
+}
+
+.open-when-message {
+    display: none;
+    color: var(--pale);
+    padding: 15px;
+    animation: fadeIn 0.5s ease;
+}
+
+.open-when-message.show {
+    display: block;
+}
+
+/* BIRTHDAY QUIZ */
+
+.quiz {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.quiz-options {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.quiz-options button {
+    margin: 5px;
+}
+
+#quizResult {
+    min-height: 35px;
+    color: var(--pale);
+    margin-top: 15px;
+}
+
+/* CLICKABLE STARS */
+
+.star-field {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px;
+    max-width: 600px;
+    margin: 25px auto;
+}
+
+.star-button {
+    background: transparent;
+    border: 1px solid rgba(169,214,245,0.35);
+    color: var(--pale);
+    font-size: 32px;
+    padding: 12px 18px;
+    margin: 0;
+    box-shadow: none;
+}
+
+.star-button:hover {
+    background: rgba(169,214,245,0.15);
+}
+
+#starMessage {
+    color: var(--pale);
+    min-height: 40px;
+    margin-top: 20px;
+}
+
+/* FINAL SURPRISE */
 
 #surpriseText {
     display: none;
-    font-size: 22px;
+    font-size: 21px;
     color: var(--pale);
     margin: 25px auto 0;
     max-width: 650px;
-    font-family: 'Cormorant Garamond', Georgia, serif;
     animation: fadeIn 1s ease;
     line-height: 1.9;
 }
@@ -349,7 +437,7 @@ footer {
     padding: 30px;
     color: var(--light);
     line-height: 2;
-    font-size: 19px;
+    font-size: 17px;
 }
 
 /* FLOATING HEARTS AND STARS */
@@ -404,8 +492,6 @@ footer {
     }
 }
 
-/* CAT DRAWING EFFECT */
-
 .cat-drawing svg path,
 .cat-drawing svg circle,
 .cat-drawing svg ellipse {
@@ -415,9 +501,7 @@ footer {
 }
 
 @keyframes drawCat {
-    to {
-        stroke-dashoffset: 0;
-    }
+    to { stroke-dashoffset: 0; }
 }
 
 @keyframes fadeIn {
@@ -428,12 +512,16 @@ footer {
 /* MOBILE */
 
 @media (max-width: 600px) {
+    body {
+        font-size: 18px;
+    }
+
     section {
         padding: 65px 16px;
     }
 
     .hero p {
-        font-size: 17px;
+        font-size: 18px;
     }
 
     .gallery {
@@ -482,9 +570,24 @@ footer {
 
     <p>To someone who makes my world a little more beautiful.</p>
 
-    <button onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
-        Open your surprise ♡
+    <button onclick="document.getElementById('music').scrollIntoView({behavior:'smooth'})">
+        Start your birthday surprise ♡
     </button>
+</section>
+
+<!-- MUSIC FIRST, SO HE CAN LISTEN WHILE READING -->
+
+<section id="music">
+    <h2>A Song For You 🎵</h2>
+    <p>Press play, get comfortable, and enjoy your little birthday soundtrack.</p>
+
+    <div class="music-card card">
+        <p>Keep the music playing as you read the rest of your birthday surprise. 💙</p>
+        <audio id="musicPlayer" controls preload="metadata">
+            <source src="./music/song.mp3" type="audio/mpeg">
+            Your browser does not support audio playback.
+        </audio>
+    </div>
 </section>
 
 <!-- INTRODUCTION -->
@@ -495,8 +598,8 @@ footer {
     <div class="card">
         <p>
             Today is all about celebrating you. I wanted to create something special,
-            something that youd like and something you could come back to whenever
-            you needed a little reminder of how wonderful you are, and how much youre loved.
+            something you’d like and something you could come back to whenever you
+            needed a little reminder of how wonderful you are, and how much you’re loved.
         </p>
     </div>
 </section>
@@ -526,7 +629,7 @@ footer {
     <div class="gallery">
         <div>
             <img src="images/photo1.jpg" alt="Our memory 1">
-            <p>You are so handsome!♡</p>
+            <p>You are so handsome! ♡</p>
         </div>
 
         <div>
@@ -552,22 +655,55 @@ footer {
     <h2>Little Things I Appreciate About You</h2>
     <p>Tap each card to reveal something special.</p>
 
-    <div class="memory card" onclick="this.classList.toggle('open')">
+    <div class="memory card" role="button" tabindex="0"
+         onclick="this.classList.toggle('open')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('open')}">
         <h3>Your presence ♡</h3>
         <p class="answer">You never make me feel alone, even when we are apart.</p>
     </div>
 
-    <div class="memory card" onclick="this.classList.toggle('open')">
+    <div class="memory card" role="button" tabindex="0"
+         onclick="this.classList.toggle('open')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('open')}">
         <h3>Your strength ✨</h3>
-        <p class="answer">Your ability to remain strong even when the world isnt kind, inspires me.</p>
+        <p class="answer">Your ability to remain strong even when the world isn’t kind inspires me.</p>
     </div>
 
-    <div class="memory card" onclick="this.classList.toggle('open')">
+    <div class="memory card" role="button" tabindex="0"
+         onclick="this.classList.toggle('open')"
+         onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('open')}">
         <h3>Simply being you 💙</h3>
         <p class="answer">
             You deserve to be celebrated exactly as you are,
-            not just today, but everyday.
+            not just today, but every day.
         </p>
+    </div>
+</section>
+
+<!-- OPEN-WHEN LETTERS -->
+
+<section>
+    <h2>Open When… 💌</h2>
+    <p>Choose a little letter for whatever kind of day you’re having.</p>
+
+    <div class="open-when card">
+        <button onclick="toggleOpenWhen('happyLetter')">Open when you need a smile</button>
+        <div class="open-when-message" id="happyLetter">
+            I hope something makes you smile today. If not, remember there’s someone
+            who thinks you’re pretty wonderful. ♡
+        </div>
+
+        <button onclick="toggleOpenWhen('tiredLetter')">Open when you’re tired</button>
+        <div class="open-when-message" id="tiredLetter">
+            Take a breath, rest a little, and give yourself credit for how far you’ve come.
+            You don’t have to do everything all at once. 💙
+        </div>
+
+        <button onclick="toggleOpenWhen('missMeLetter')">Open when you miss me</button>
+        <div class="open-when-message" id="missMeLetter">
+            Imagine me sending you the biggest hug right now. I’m glad our paths crossed.
+            Here’s a little reminder that you’re cared for. ♡
+        </div>
     </div>
 </section>
 
@@ -579,15 +715,16 @@ footer {
     <div class="letter card">
         <p>There is something I wanted you to read...</p>
 
-        <button onclick="toggleLetter()">Open your letter</button>
+        <button onclick="toggleLetter()" id="letterButton">Open your letter</button>
 
         <div id="letterText">
             <p>
                 Dear Aphiwe,<br><br>
 
-                I hope you reach all your goals, and always remember that youre amazing in every way...
+                I hope you reach all your goals, and always remember that you’re amazing
+                in every way.<br><br>
 
-                You deserve beautiful memories, alot of chockits,
+                You deserve beautiful memories, lots of chockits,
                 and reasons to smile every single day.<br><br>
 
                 I hope you never forget how special you are.
@@ -599,11 +736,47 @@ footer {
     </div>
 </section>
 
+<!-- BIRTHDAY QUIZ -->
+
+<section>
+    <h2>A Tiny Birthday Quiz 🎀</h2>
+    <p>Just for fun — choose the answer you think fits best.</p>
+
+    <div class="quiz card">
+        <h3>What do you deserve most today?</h3>
+
+        <div class="quiz-options">
+            <button onclick="answerQuiz('wrong')">A boring day</button>
+            <button onclick="answerQuiz('right')">All the love and happiness</button>
+            <button onclick="answerQuiz('wrong')">More responsibilities</button>
+        </div>
+
+        <p id="quizResult" aria-live="polite"></p>
+    </div>
+</section>
+
+<!-- CLICKABLE STARS -->
+
+<section>
+    <h2>A Little Constellation ✨</h2>
+    <p>Tap a star to find a tiny message from me.</p>
+
+    <div class="star-field">
+        <button class="star-button" aria-label="Reveal star message 1" onclick="revealStar(0)">✦</button>
+        <button class="star-button" aria-label="Reveal star message 2" onclick="revealStar(1)">✧</button>
+        <button class="star-button" aria-label="Reveal star message 3" onclick="revealStar(2)">✦</button>
+        <button class="star-button" aria-label="Reveal star message 4" onclick="revealStar(3)">✧</button>
+        <button class="star-button" aria-label="Reveal star message 5" onclick="revealStar(4)">✦</button>
+    </div>
+
+    <p id="starMessage" aria-live="polite"></p>
+</section>
+
 <!-- BIRTHDAY CAKE -->
 
 <section>
     <h2>Make a Birthday Wish 🎂</h2>
-    <p>Close your eyes, make a wish and blow out your candles!!!</p>
+    <p>Close your eyes, make a wish, then blow out your candles!</p>
 
     <div class="cake-area">
         <div class="candles" id="candles">
@@ -616,7 +789,7 @@ footer {
     </div>
 
     <button onclick="blowCandles()">Blow out the candles ♡</button>
-    <p id="wishMessage"></p>
+    <p id="wishMessage" aria-live="polite"></p>
 </section>
 
 <!-- FINAL SURPRISE -->
@@ -630,26 +803,11 @@ footer {
     <div id="surpriseText">
         Happy Birthday, <span class="glow-word">Aphiwe</span>! ♡<br><br>
 
-        There is way more to come,one day isn't enough to show you how much i love you
-        i hope you liked this although this isn't perfect.<br><br>
+        There is way more to come. One day isn’t enough to show you how much I love you.
+        I hope you liked this, although it isn’t perfect.<br><br>
 
         I hope to <span class="glow-word">forever be cringe with YOU</span> 💙
     </div>
-</section>
-
-<!-- MUSIC -->
-
-<section>
-    <h2>A Song For You 🎵</h2>
-    <p>Press play and enjoy your little birthday soundtrack.</p>
-
-    <button onclick="toggleMusic()" id="musicButton">
-        ▶ Play music
-    </button>
-
-    <audio id="music" loop>
-        <source src="music/song.mp3" type="audio/mpeg">
-    </audio>
 </section>
 
 <footer>
@@ -677,8 +835,7 @@ function updateCountdown() {
         document.getElementById("seconds").textContent = "00";
 
         document.getElementById("countdownMessage").textContent =
-            "It's your special day! Happy Birthday, Aphiwe! 💙";
-
+            "It’s your special day! Happy Birthday, Aphiwe! 💙";
         return;
     }
 
@@ -702,9 +859,44 @@ setInterval(updateCountdown, 1000);
 
 function toggleLetter() {
     const letter = document.getElementById("letterText");
+    const button = document.getElementById("letterButton");
+    const isOpen = letter.style.display === "block";
 
-    letter.style.display =
-        letter.style.display === "block" ? "none" : "block";
+    letter.style.display = isOpen ? "none" : "block";
+    button.textContent = isOpen ? "Open your letter" : "Close your letter";
+}
+
+/* OPEN-WHEN LETTERS */
+
+function toggleOpenWhen(id) {
+    const message = document.getElementById(id);
+    message.classList.toggle("show");
+}
+
+/* BIRTHDAY QUIZ */
+
+function answerQuiz(answer) {
+    const result = document.getElementById("quizResult");
+
+    if (answer === "right") {
+        result.textContent = "Correct! Today is all about you. ♡";
+    } else {
+        result.textContent = "Nope — you deserve to be spoiled with love today! 💙";
+    }
+}
+
+/* CLICKABLE STARS */
+
+const starMessages = [
+    "You make ordinary moments feel special. ♡",
+    "I hope this year brings you closer to your dreams. ✨",
+    "You deserve to feel loved, appreciated, and celebrated.",
+    "Thank you for being you. 💙",
+    "Here’s a little star just for your birthday wish. ✦"
+];
+
+function revealStar(index) {
+    document.getElementById("starMessage").textContent = starMessages[index];
 }
 
 /* CAKE */
@@ -717,201 +909,82 @@ function blowCandles() {
         "Your wish is now on its way to the universe! ✨";
 }
 
-/* SURPRISE */
+/* FINAL SURPRISE */
 
 function revealSurprise() {
     document.getElementById("surpriseText").style.display = "block";
 }
 
-/* MUSIC */
-
-function toggleMusic() {
-    const music = document.getElementById("music");
-    const button = document.getElementById("musicButton");
-
-    if (music.paused) {
-        music.play().then(() => {
-            button.textContent = "❚❚ Pause music";
-        }).catch(() => {
-            button.textContent = "Music could not play";
-            alert("Please check that music/song.mp3 is uploaded to your GitHub music folder.");
-        });
-    } else {
-        music.pause();
-        button.textContent = "▶ Play music";
-    }
-}
-
-/* FLOATING HEARTS AND STARS */
+/* FLOATING HEARTS AND STARS — LESS FREQUENT */
 
 function createFloating() {
     const item = document.createElement("div");
     item.className = "floating";
 
     const decorations = ["♡", "✦", "♥", "⋆", "✧", "୨୧"];
-
-    item.textContent =
-        decorations[Math.floor(Math.random() * decorations.length)];
-
+    item.textContent = decorations[Math.floor(Math.random() * decorations.length)];
     item.style.left = Math.random() * 100 + "vw";
     item.style.fontSize = (15 + Math.random() * 20) + "px";
-
-    item.style.color =
-        Math.random() > 0.5 ? "#A9D6F5" : "#FFFFFF";
+    item.style.color = Math.random() > 0.5 ? "#A9D6F5" : "#FFFFFF";
 
     document.body.appendChild(item);
-
     setTimeout(() => item.remove(), 7000);
 }
 
-setInterval(createFloating, 900);
+setInterval(createFloating, 1600);
 
 /* CUTE HAND-DRAWN CAT DOODLES */
 
 const catDrawings = [
+    `<svg viewBox="0 0 100 100" fill="none" stroke="#D9EFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 39 L19 10 L42 27 M58 27 L81 10 L76 39"/>
+        <path d="M20 43 C20 18 80 18 80 43 C80 70 65 82 50 82 C35 82 20 70 20 43Z"/>
+        <path d="M34 47 Q38 53 42 47 M58 47 Q62 53 66 47 M47 57 L50 60 L53 57"/>
+        <path d="M50 60 Q44 68 40 63 M50 60 Q56 68 60 63"/>
+        <path d="M22 57 L7 54 M22 63 L8 65 M78 57 L93 54 M78 63 L92 65"/>
+        <path d="M35 82 Q28 93 22 91 M65 82 Q72 93 78 91"/>
+    </svg>`,
 
-    /* Sitting cat */
-    `
-    <svg viewBox="0 0 100 100" fill="none"
-    stroke="#D9EFFF" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 39 L19 10 L42 27"/>
-        <path d="M58 27 L81 10 L76 39"/>
-        <path d="M20 43 C20 18 80 18 80 43
-        C80 70 65 82 50 82 C35 82 20 70 20 43Z"/>
-        <path d="M34 47 Q38 53 42 47"/>
-        <path d="M58 47 Q62 53 66 47"/>
-        <path d="M47 57 L50 60 L53 57"/>
-        <path d="M50 60 Q44 68 40 63"/>
-        <path d="M50 60 Q56 68 60 63"/>
-        <path d="M22 57 L7 54"/>
-        <path d="M22 63 L8 65"/>
-        <path d="M78 57 L93 54"/>
-        <path d="M78 63 L92 65"/>
-        <path d="M35 82 Q28 93 22 91"/>
-        <path d="M65 82 Q72 93 78 91"/>
-        <path d="M43 27 Q50 20 57 27"/>
-    </svg>
-    `,
-
-    /* Cat with a bow */
-    `
-    <svg viewBox="0 0 100 100" fill="none"
-    stroke="#D9EFFF" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round">
-        <path d="M23 39 L18 12 L42 28"/>
-        <path d="M58 28 L82 12 L77 39"/>
-        <path d="M20 45 C20 18 80 18 80 45
-        C80 72 65 84 50 84 C35 84 20 72 20 45Z"/>
-        <path d="M34 49 Q38 54 42 49"/>
-        <path d="M58 49 Q62 54 66 49"/>
-        <path d="M47 59 L50 62 L53 59"/>
-        <path d="M50 62 Q44 69 40 65"/>
-        <path d="M50 62 Q56 69 60 65"/>
-        <path d="M50 23 Q37 8 34 23 Q34 33 50 29"/>
-        <path d="M50 23 Q63 8 66 23 Q66 33 50 29"/>
+    `<svg viewBox="0 0 100 100" fill="none" stroke="#D9EFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 39 L18 12 L42 28 M58 28 L82 12 L77 39"/>
+        <path d="M20 45 C20 18 80 18 80 45 C80 72 65 84 50 84 C35 84 20 72 20 45Z"/>
+        <path d="M34 49 Q38 54 42 49 M58 49 Q62 54 66 49 M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q44 69 40 65 M50 62 Q56 69 60 65"/>
+        <path d="M50 23 Q37 8 34 23 Q34 33 50 29 M50 23 Q63 8 66 23 Q66 33 50 29"/>
         <circle cx="50" cy="25" r="3"/>
-        <path d="M23 60 L8 57"/>
-        <path d="M77 60 L92 57"/>
-    </svg>
-    `,
+        <path d="M23 60 L8 57 M77 60 L92 57"/>
+    </svg>`,
 
-    /* Curled-up cat */
-    `
-    <svg viewBox="0 0 100 100" fill="none"
-    stroke="#D9EFFF" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round">
-        <path d="M25 39 L20 12 L43 29"/>
-        <path d="M57 29 L80 12 L75 39"/>
-        <path d="M20 45 C20 18 80 18 80 45
-        C80 70 64 82 50 82 C34 82 20 69 20 45Z"/>
-        <path d="M34 49 Q38 54 42 49"/>
-        <path d="M58 49 Q62 54 66 49"/>
-        <path d="M47 59 L50 62 L53 59"/>
-        <path d="M50 62 Q44 69 40 65"/>
-        <path d="M50 62 Q56 69 60 65"/>
-        <path d="M25 82 Q12 85 20 94 Q32 100 43 87"/>
-        <path d="M58 84 Q73 94 81 84"/>
-        <path d="M23 60 L9 58"/>
-        <path d="M77 60 L91 58"/>
-    </svg>
-    `,
-
-    /* Playful cat */
-    `
-    <svg viewBox="0 0 100 100" fill="none"
-    stroke="#D9EFFF" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round">
-        <path d="M22 38 L15 9 L42 27"/>
-        <path d="M58 27 L85 9 L78 38"/>
-        <path d="M20 44 C20 18 80 18 80 44
-        C80 70 65 83 50 83 C35 83 20 70 20 44Z"/>
-        <path d="M34 48 Q39 57 43 48"/>
-        <path d="M57 48 Q61 53 66 46"/>
-        <path d="M47 59 L50 62 L53 59"/>
-        <path d="M50 62 Q45 70 39 64"/>
-        <path d="M50 62 Q57 70 62 64"/>
-        <path d="M23 59 L7 56"/>
-        <path d="M23 65 L8 68"/>
-        <path d="M77 59 L93 56"/>
-        <path d="M77 65 L92 68"/>
-        <path d="M43 27 Q50 20 57 27"/>
-        <path d="M28 34 Q32 29 36 34"/>
-        <path d="M64 34 Q68 29 72 34"/>
-    </svg>
-    `,
-
-    /* Sleepy cat */
-    `
-    <svg viewBox="0 0 100 100" fill="none"
-    stroke="#D9EFFF" stroke-width="2.5"
-    stroke-linecap="round" stroke-linejoin="round">
-        <path d="M24 40 L18 12 L43 29"/>
-        <path d="M57 29 L82 12 L76 40"/>
-        <path d="M20 45 C20 18 80 18 80 45
-        C80 72 65 84 50 84 C35 84 20 72 20 45Z"/>
-        <path d="M32 49 Q38 57 44 49"/>
-        <path d="M56 49 Q62 57 68 49"/>
-        <path d="M47 59 L50 62 L53 59"/>
-        <path d="M50 62 Q44 69 40 65"/>
-        <path d="M50 62 Q56 69 60 65"/>
-        <path d="M23 61 L8 58"/>
-        <path d="M77 61 L92 58"/>
-        <path d="M76 17 Q88 8 91 18"/>
-        <path d="M84 29 Q94 22 96 32"/>
-    </svg>
-    `
+    `<svg viewBox="0 0 100 100" fill="none" stroke="#D9EFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25 39 L20 12 L43 29 M57 29 L80 12 L75 39"/>
+        <path d="M20 45 C20 18 80 18 80 45 C80 70 64 82 50 82 C34 82 20 69 20 45Z"/>
+        <path d="M34 49 Q38 54 42 49 M58 49 Q62 54 66 49 M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q44 69 40 65 M50 62 Q56 69 60 65"/>
+        <path d="M25 82 Q12 85 20 94 Q32 100 43 87 M58 84 Q73 94 81 84"/>
+        <path d="M23 60 L9 58 M77 60 L91 58"/>
+    </svg>`
 ];
-
-/* CREATE FLOATING CATS */
 
 function createDoodleCat() {
     const cat = document.createElement("div");
     cat.className = "doodle-cat cat-drawing";
 
-    const randomCat = Math.floor(Math.random() * catDrawings.length);
-
-    cat.innerHTML = catDrawings[randomCat];
-
+    cat.innerHTML = catDrawings[Math.floor(Math.random() * catDrawings.length)];
     cat.style.left = Math.random() * 90 + "vw";
 
     const size = 45 + Math.random() * 35;
-
     cat.style.width = size + "px";
     cat.style.height = size + "px";
-
-    cat.style.animationDuration =
-        (10 + Math.random() * 7) + "s";
+    cat.style.animationDuration = (10 + Math.random() * 7) + "s";
 
     document.body.appendChild(cat);
-
     setTimeout(() => cat.remove(), 18000);
 }
 
-setInterval(createDoodleCat, 2200);
+/* Cats appear less often than before */
+setInterval(createDoodleCat, 6000);
 
 </script>
 
 </body>
 </html>
-
