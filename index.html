@@ -1,10 +1,14 @@
-```html
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>For Aphiwe ♡</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap" rel="stylesheet">
 
 <style>
 :root {
@@ -27,11 +31,12 @@ html {
 }
 
 body {
-    font-family: Georgia, serif;
+    font-family: 'Cormorant Garamond', Georgia, serif;
     background: linear-gradient(160deg, var(--navy), var(--deep), #183e67);
     color: var(--white);
     overflow-x: hidden;
     text-align: center;
+    font-size: 19px;
 }
 
 section {
@@ -39,41 +44,71 @@ section {
     position: relative;
 }
 
-h1, h2 {
+/* ONLY HEADINGS ARE CURSIVE */
+
+h1, h2, h3 {
+    font-family: 'Dancing Script', cursive;
+    font-weight: 600;
     color: var(--pale);
+}
+
+h1 {
+    font-size: clamp(3rem, 9vw, 6rem);
     margin-bottom: 22px;
+}
+
+h2 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    margin-bottom: 22px;
+}
+
+h3 {
+    font-size: 1.9rem;
 }
 
 p {
     line-height: 1.8;
+    font-family: 'Cormorant Garamond', Georgia, serif;
 }
 
 button {
     cursor: pointer;
-    border: none;
+    border: 1px solid rgba(255,255,255,0.3);
     border-radius: 30px;
     padding: 13px 24px;
     background: var(--light);
     color: var(--navy);
-    font-size: 15px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
     margin: 12px;
     transition: 0.3s;
+    box-shadow: 0 0 15px rgba(169,214,245,0.15);
 }
 
 button:hover {
-    transform: scale(1.06);
+    transform: translateY(-4px) scale(1.05);
     background: var(--pale);
+    box-shadow: 0 0 22px rgba(169,214,245,0.5);
 }
 
 .card {
-    background: rgba(169, 214, 245, 0.09);
-    border: 1px solid rgba(169, 214, 245, 0.4);
+    background: rgba(169,214,245,0.09);
+    border: 1px solid rgba(169,214,245,0.4);
     border-radius: 20px;
     padding: 25px;
     margin: 15px auto;
     max-width: 600px;
     box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    backdrop-filter: blur(5px);
+    transition: 0.35s;
 }
+
+.card:hover {
+    border-color: var(--pale);
+    box-shadow: 0 0 22px rgba(169,214,245,0.2);
+}
+
+/* HERO */
 
 .hero {
     min-height: 100vh;
@@ -82,26 +117,64 @@ button:hover {
     align-items: center;
     flex-direction: column;
     background: radial-gradient(circle, #183e67, var(--navy));
-}
-
-.hero h1 {
-    font-size: clamp(2.5rem, 8vw, 5rem);
+    overflow: hidden;
 }
 
 .hero p {
     color: var(--light);
-    font-size: 19px;
+    font-size: 22px;
+}
+
+.hero h1 {
+    animation: titleFloat 4s ease-in-out infinite;
 }
 
 .big-heart {
     font-size: 65px;
-    animation: pulse 1.5s infinite;
+    animation: pulse 1.5s infinite, heartGlow 2s infinite alternate;
     margin: 20px;
 }
 
 @keyframes pulse {
     50% { transform: scale(1.2); }
 }
+
+@keyframes heartGlow {
+    from { text-shadow: 0 0 8px var(--light); }
+    to { text-shadow: 0 0 30px #fff, 0 0 45px var(--light); }
+}
+
+@keyframes titleFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+/* GLOWING WORDS */
+
+.glow-word {
+    display: inline-block;
+    color: var(--pale);
+    animation: wordGlow 2.5s ease-in-out infinite alternate,
+               wordFloat 3s ease-in-out infinite;
+}
+
+@keyframes wordGlow {
+    from {
+        text-shadow: 0 0 4px var(--light);
+    }
+    to {
+        text-shadow: 0 0 10px var(--light),
+                     0 0 22px #7dc5ff,
+                     0 0 35px #ffffff;
+    }
+}
+
+@keyframes wordFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+/* GALLERY */
 
 .gallery {
     display: grid;
@@ -111,13 +184,39 @@ button:hover {
     margin: 30px auto;
 }
 
+.gallery div {
+    overflow: hidden;
+    border-radius: 18px;
+    padding-bottom: 10px;
+    transition: 0.35s;
+}
+
+.gallery div:hover {
+    transform: translateY(-8px);
+}
+
 .gallery img {
     width: 100%;
     height: 250px;
     object-fit: cover;
     border-radius: 18px;
     border: 2px solid var(--light);
+    box-shadow: 0 0 12px rgba(169,214,245,0.2);
+    transition: 0.4s;
 }
+
+.gallery img:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 25px rgba(169,214,245,0.65);
+}
+
+.gallery p {
+    color: var(--pale);
+    padding-top: 10px;
+    font-size: 19px;
+}
+
+/* MEMORY CARDS */
 
 .memory {
     cursor: pointer;
@@ -137,7 +236,14 @@ button:hover {
 
 .memory.open .answer {
     display: block;
+    animation: fadeIn 0.5s ease;
 }
+
+.memory.open {
+    background: rgba(169,214,245,0.2);
+}
+
+/* LETTER */
 
 .letter {
     max-width: 650px;
@@ -148,7 +254,16 @@ button:hover {
     display: none;
     margin-top: 25px;
     color: var(--pale);
+    animation: fadeIn 0.7s ease;
 }
+
+#letterText p {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    line-height: 1.9;
+}
+
+/* COUNTDOWN */
 
 .countdown {
     display: flex;
@@ -159,11 +274,18 @@ button:hover {
 }
 
 .time-box {
-    background: rgba(169, 214, 245, 0.12);
+    background: rgba(169,214,245,0.12);
     border: 1px solid var(--light);
     border-radius: 15px;
     padding: 20px;
     min-width: 85px;
+    box-shadow: 0 0 15px rgba(169,214,245,0.1);
+    transition: 0.3s;
+}
+
+.time-box:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 20px rgba(169,214,245,0.3);
 }
 
 .time-box span {
@@ -172,22 +294,65 @@ button:hover {
     color: var(--light);
 }
 
-.cake {
-    font-size: 100px;
-    margin: 20px;
+/* CAKE */
+
+.cake-area {
+    margin: 35px auto 20px;
+    position: relative;
+    width: 190px;
+    height: 150px;
 }
+
+.cake {
+    font-size: 110px;
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    filter: drop-shadow(0 0 12px rgba(169,214,245,0.35));
+}
+
+.candles {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 17px;
+    z-index: 2;
+}
+
+.candle {
+    font-size: 28px;
+    animation: candleWiggle 1s infinite alternate;
+}
+
+@keyframes candleWiggle {
+    from { transform: rotate(-5deg); }
+    to { transform: rotate(5deg); }
+}
+
+/* SURPRISE */
 
 #surpriseText {
     display: none;
     font-size: 22px;
     color: var(--pale);
-    margin-top: 25px;
+    margin: 25px auto 0;
+    max-width: 650px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    animation: fadeIn 1s ease;
+    line-height: 1.9;
 }
 
 footer {
     padding: 30px;
     color: var(--light);
+    line-height: 2;
+    font-size: 19px;
 }
+
+/* FLOATING HEARTS AND STARS */
 
 .floating {
     position: fixed;
@@ -195,6 +360,7 @@ footer {
     pointer-events: none;
     animation: floatUp 7s linear forwards;
     z-index: 10;
+    text-shadow: 0 0 12px rgba(169,214,245,0.8);
 }
 
 @keyframes floatUp {
@@ -203,35 +369,142 @@ footer {
         opacity: 0;
     }
 }
+
+/* HAND-DRAWN CAT DOODLES */
+
+.doodle-cat {
+    position: fixed;
+    bottom: -100px;
+    width: 70px;
+    height: 70px;
+    pointer-events: none;
+    z-index: 9;
+    opacity: 0;
+    animation: catFloat 12s linear forwards;
+    filter: drop-shadow(0 0 7px rgba(169,214,245,0.5));
+}
+
+.doodle-cat svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+@keyframes catFloat {
+    0% {
+        transform: translateY(0) rotate(-12deg);
+        opacity: 0;
+    }
+    10% { opacity: 0.95; }
+    50% { transform: translateY(-55vh) rotate(12deg); }
+    90% { opacity: 0.9; }
+    100% {
+        transform: translateY(-115vh) rotate(-10deg);
+        opacity: 0;
+    }
+}
+
+/* CAT DRAWING EFFECT */
+
+.cat-drawing svg path,
+.cat-drawing svg circle,
+.cat-drawing svg ellipse {
+    stroke-dasharray: 300;
+    stroke-dashoffset: 300;
+    animation: drawCat 2.5s ease forwards;
+}
+
+@keyframes drawCat {
+    to {
+        stroke-dashoffset: 0;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+    section {
+        padding: 65px 16px;
+    }
+
+    .hero p {
+        font-size: 17px;
+    }
+
+    .gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .gallery img {
+        height: 190px;
+    }
+
+    .time-box {
+        min-width: 72px;
+        padding: 14px;
+    }
+
+    .time-box span {
+        font-size: 23px;
+    }
+
+    .doodle-cat {
+        width: 48px;
+        height: 48px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
 </style>
 </head>
 
 <body>
 
+<!-- WELCOME -->
+
 <section class="hero">
     <p>A little something made just for you...</p>
     <div class="big-heart">♡</div>
-    <h1>Happy Birthday, Aphiwe</h1>
+
+    <h1>Happy Birthday, <span class="glow-word">Aphiwe</span></h1>
+
     <p>To someone who makes my world a little more beautiful.</p>
-    <button onclick="document.getElementById('welcome').scrollIntoView()">
+
+    <button onclick="document.getElementById('welcome').scrollIntoView({behavior:'smooth'})">
         Open your surprise ♡
     </button>
 </section>
 
+<!-- INTRODUCTION -->
+
 <section id="welcome">
-    <h2>For You, Aphiwe 💙</h2>
+    <h2>For You, <span class="glow-word">Aphiwe</span> 💙</h2>
+
     <div class="card">
         <p>
-            Today is all about celebrating you.
-            I wanted to create something special, something that youd like and
-            something you could come back to whenever
+            Today is all about celebrating you. I wanted to create something special,
+            something that youd like and something you could come back to whenever
             you needed a little reminder of how wonderful you are, and how much youre loved.
         </p>
     </div>
 </section>
 
+<!-- COUNTDOWN -->
+
 <section>
-    <h2>Your Birthday Countdown</h2>
+    <h2>Your Birthday Countdown ✨</h2>
     <p>Counting down to your special day ♡</p>
 
     <div class="countdown">
@@ -240,8 +513,11 @@ footer {
         <div class="time-box"><span id="minutes">00</span>Minutes</div>
         <div class="time-box"><span id="seconds">00</span>Seconds</div>
     </div>
+
     <p id="countdownMessage" style="margin-top:20px;"></p>
 </section>
+
+<!-- PHOTO GALLERY -->
 
 <section>
     <h2>A Few Little Memories 📸</h2>
@@ -252,20 +528,25 @@ footer {
             <img src="images/photo1.jpg" alt="Our memory 1">
             <p>You are so handsome!♡</p>
         </div>
+
         <div>
             <img src="images/photo2.jpg" alt="Our memory 2">
             <p>We look soo cute together</p>
         </div>
+
         <div>
             <img src="images/photo3.jpg" alt="Our memory 3">
             <p>First time we met irl!</p>
         </div>
+
         <div>
             <img src="images/photo4.jpg" alt="Our memory 4">
             <p>And many more to come</p>
         </div>
     </div>
 </section>
+
+<!-- MEMORY CARDS -->
 
 <section>
     <h2>Little Things I Appreciate About You</h2>
@@ -283,61 +564,89 @@ footer {
 
     <div class="memory card" onclick="this.classList.toggle('open')">
         <h3>Simply being you 💙</h3>
-        <p class="answer">You deserve to be celebrated exactly as you are, not just today,
-            but everyday.</p>
+        <p class="answer">
+            You deserve to be celebrated exactly as you are,
+            not just today, but everyday.
+        </p>
     </div>
 </section>
 
+<!-- SECRET LETTER -->
+
 <section>
     <h2>A Secret Letter 💌</h2>
+
     <div class="letter card">
         <p>There is something I wanted you to read...</p>
+
         <button onclick="toggleLetter()">Open your letter</button>
 
         <div id="letterText">
             <p>
                 Dear Aphiwe,<br><br>
-                I hope you reach all your goals, and always remember that 
-                youre amazing in every way...
-            
+
+                I hope you reach all your goals, and always remember that youre amazing in every way...
+
                 You deserve beautiful memories, alot of chockits,
                 and reasons to smile every single day.<br><br>
+
                 I hope you never forget how special you are.
                 Happy Birthday. 💙<br><br>
+
                 With love, Aaliyah ♡
             </p>
         </div>
     </div>
 </section>
 
+<!-- BIRTHDAY CAKE -->
+
 <section>
     <h2>Make a Birthday Wish 🎂</h2>
     <p>Close your eyes, make a wish and blow out your candles!!!</p>
 
-    <div class="cake" id="cake">🎂</div>
+    <div class="cake-area">
+        <div class="candles" id="candles">
+            <span class="candle">🕯️</span>
+            <span class="candle">🕯️</span>
+            <span class="candle">🕯️</span>
+        </div>
+
+        <div class="cake" id="cake">🎂</div>
+    </div>
+
     <button onclick="blowCandles()">Blow out the candles ♡</button>
     <p id="wishMessage"></p>
 </section>
 
+<!-- FINAL SURPRISE -->
+
 <section>
     <h2>One Last Surprise...</h2>
     <p>There is something else I want you to see.</p>
+
     <button onclick="revealSurprise()">Reveal your surprise 💙</button>
 
     <div id="surpriseText">
-        Happy Birthday, Aphiwe! ♡<br><br>
-        I hope you know that you are worthy of love and all the effort, i will
-        always try to show you how very loved
-        you are
-        <br><br>
-        I hope to forever be cringe with YOU 💙
+        Happy Birthday, <span class="glow-word">Aphiwe</span>! ♡<br><br>
+
+        I hope you know that you are worthy of love and all the effort,
+        i will always try to show you how very loved you are.<br><br>
+
+        I hope to <span class="glow-word">forever be cringe with YOU</span> 💙
     </div>
 </section>
+
+<!-- MUSIC -->
 
 <section>
     <h2>A Song For You 🎵</h2>
     <p>Press play and enjoy your little birthday soundtrack.</p>
-    <button onclick="toggleMusic()" id="musicButton">▶ Play music</button>
+
+    <button onclick="toggleMusic()" id="musicButton">
+        ▶ Play music
+    </button>
+
     <audio id="music" loop>
         <source src="music/song.mp3" type="audio/mpeg">
     </audio>
@@ -345,10 +654,16 @@ footer {
 
 <footer>
     Made with love, just for Aphiwe, fuck you (for balance) ♡
-    <br>December 4, 2026
+    <br>
+    December 4, 2026
+    <br>
+    Made with love, Aaliyah ♡
 </footer>
 
 <script>
+
+/* COUNTDOWN */
+
 const birthday = new Date(2026, 11, 4, 0, 0, 0);
 
 function updateCountdown() {
@@ -360,8 +675,10 @@ function updateCountdown() {
         document.getElementById("hours").textContent = "00";
         document.getElementById("minutes").textContent = "00";
         document.getElementById("seconds").textContent = "00";
+
         document.getElementById("countdownMessage").textContent =
             "It's your special day! Happy Birthday, Aphiwe! 💙";
+
         return;
     }
 
@@ -381,42 +698,66 @@ function updateCountdown() {
 updateCountdown();
 setInterval(updateCountdown, 1000);
 
+/* SECRET LETTER */
+
 function toggleLetter() {
     const letter = document.getElementById("letterText");
+
     letter.style.display =
         letter.style.display === "block" ? "none" : "block";
 }
 
+/* CAKE */
+
 function blowCandles() {
+    document.getElementById("candles").style.display = "none";
     document.getElementById("cake").textContent = "🍰";
+
     document.getElementById("wishMessage").textContent =
         "Your wish is now on its way to the universe! ✨";
 }
 
+/* SURPRISE */
+
 function revealSurprise() {
     document.getElementById("surpriseText").style.display = "block";
 }
+
+/* MUSIC */
 
 function toggleMusic() {
     const music = document.getElementById("music");
     const button = document.getElementById("musicButton");
 
     if (music.paused) {
-        music.play();
-        button.textContent = "❚❚ Pause music";
+        music.play().then(() => {
+            button.textContent = "❚❚ Pause music";
+        }).catch(() => {
+            button.textContent = "Music could not play";
+            alert("Please check that music/song.mp3 is uploaded to your GitHub music folder.");
+        });
     } else {
         music.pause();
         button.textContent = "▶ Play music";
     }
 }
 
+/* FLOATING HEARTS AND STARS */
+
 function createFloating() {
     const item = document.createElement("div");
     item.className = "floating";
-    item.textContent = Math.random() > 0.5 ? "♡" : "✦";
+
+    const decorations = ["♡", "✦", "♥", "⋆", "✧", "୨୧"];
+
+    item.textContent =
+        decorations[Math.floor(Math.random() * decorations.length)];
+
     item.style.left = Math.random() * 100 + "vw";
     item.style.fontSize = (15 + Math.random() * 20) + "px";
-    item.style.color = "#A9D6F5";
+
+    item.style.color =
+        Math.random() > 0.5 ? "#A9D6F5" : "#FFFFFF";
 
     document.body.appendChild(item);
 
@@ -424,8 +765,152 @@ function createFloating() {
 }
 
 setInterval(createFloating, 900);
+
+/* CUTE HAND-DRAWN CAT DOODLES */
+
+const catDrawings = [
+
+    /* Sitting cat */
+    `
+    <svg viewBox="0 0 100 100" fill="none"
+    stroke="#D9EFFF" stroke-width="2.5"
+    stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 39 L19 10 L42 27"/>
+        <path d="M58 27 L81 10 L76 39"/>
+        <path d="M20 43 C20 18 80 18 80 43
+        C80 70 65 82 50 82 C35 82 20 70 20 43Z"/>
+        <path d="M34 47 Q38 53 42 47"/>
+        <path d="M58 47 Q62 53 66 47"/>
+        <path d="M47 57 L50 60 L53 57"/>
+        <path d="M50 60 Q44 68 40 63"/>
+        <path d="M50 60 Q56 68 60 63"/>
+        <path d="M22 57 L7 54"/>
+        <path d="M22 63 L8 65"/>
+        <path d="M78 57 L93 54"/>
+        <path d="M78 63 L92 65"/>
+        <path d="M35 82 Q28 93 22 91"/>
+        <path d="M65 82 Q72 93 78 91"/>
+        <path d="M43 27 Q50 20 57 27"/>
+    </svg>
+    `,
+
+    /* Cat with a bow */
+    `
+    <svg viewBox="0 0 100 100" fill="none"
+    stroke="#D9EFFF" stroke-width="2.5"
+    stroke-linecap="round" stroke-linejoin="round">
+        <path d="M23 39 L18 12 L42 28"/>
+        <path d="M58 28 L82 12 L77 39"/>
+        <path d="M20 45 C20 18 80 18 80 45
+        C80 72 65 84 50 84 C35 84 20 72 20 45Z"/>
+        <path d="M34 49 Q38 54 42 49"/>
+        <path d="M58 49 Q62 54 66 49"/>
+        <path d="M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q44 69 40 65"/>
+        <path d="M50 62 Q56 69 60 65"/>
+        <path d="M50 23 Q37 8 34 23 Q34 33 50 29"/>
+        <path d="M50 23 Q63 8 66 23 Q66 33 50 29"/>
+        <circle cx="50" cy="25" r="3"/>
+        <path d="M23 60 L8 57"/>
+        <path d="M77 60 L92 57"/>
+    </svg>
+    `,
+
+    /* Curled-up cat */
+    `
+    <svg viewBox="0 0 100 100" fill="none"
+    stroke="#D9EFFF" stroke-width="2.5"
+    stroke-linecap="round" stroke-linejoin="round">
+        <path d="M25 39 L20 12 L43 29"/>
+        <path d="M57 29 L80 12 L75 39"/>
+        <path d="M20 45 C20 18 80 18 80 45
+        C80 70 64 82 50 82 C34 82 20 69 20 45Z"/>
+        <path d="M34 49 Q38 54 42 49"/>
+        <path d="M58 49 Q62 54 66 49"/>
+        <path d="M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q44 69 40 65"/>
+        <path d="M50 62 Q56 69 60 65"/>
+        <path d="M25 82 Q12 85 20 94 Q32 100 43 87"/>
+        <path d="M58 84 Q73 94 81 84"/>
+        <path d="M23 60 L9 58"/>
+        <path d="M77 60 L91 58"/>
+    </svg>
+    `,
+
+    /* Playful cat */
+    `
+    <svg viewBox="0 0 100 100" fill="none"
+    stroke="#D9EFFF" stroke-width="2.5"
+    stroke-linecap="round" stroke-linejoin="round">
+        <path d="M22 38 L15 9 L42 27"/>
+        <path d="M58 27 L85 9 L78 38"/>
+        <path d="M20 44 C20 18 80 18 80 44
+        C80 70 65 83 50 83 C35 83 20 70 20 44Z"/>
+        <path d="M34 48 Q39 57 43 48"/>
+        <path d="M57 48 Q61 53 66 46"/>
+        <path d="M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q45 70 39 64"/>
+        <path d="M50 62 Q57 70 62 64"/>
+        <path d="M23 59 L7 56"/>
+        <path d="M23 65 L8 68"/>
+        <path d="M77 59 L93 56"/>
+        <path d="M77 65 L92 68"/>
+        <path d="M43 27 Q50 20 57 27"/>
+        <path d="M28 34 Q32 29 36 34"/>
+        <path d="M64 34 Q68 29 72 34"/>
+    </svg>
+    `,
+
+    /* Sleepy cat */
+    `
+    <svg viewBox="0 0 100 100" fill="none"
+    stroke="#D9EFFF" stroke-width="2.5"
+    stroke-linecap="round" stroke-linejoin="round">
+        <path d="M24 40 L18 12 L43 29"/>
+        <path d="M57 29 L82 12 L76 40"/>
+        <path d="M20 45 C20 18 80 18 80 45
+        C80 72 65 84 50 84 C35 84 20 72 20 45Z"/>
+        <path d="M32 49 Q38 57 44 49"/>
+        <path d="M56 49 Q62 57 68 49"/>
+        <path d="M47 59 L50 62 L53 59"/>
+        <path d="M50 62 Q44 69 40 65"/>
+        <path d="M50 62 Q56 69 60 65"/>
+        <path d="M23 61 L8 58"/>
+        <path d="M77 61 L92 58"/>
+        <path d="M76 17 Q88 8 91 18"/>
+        <path d="M84 29 Q94 22 96 32"/>
+    </svg>
+    `
+];
+
+/* CREATE FLOATING CATS */
+
+function createDoodleCat() {
+    const cat = document.createElement("div");
+    cat.className = "doodle-cat cat-drawing";
+
+    const randomCat = Math.floor(Math.random() * catDrawings.length);
+
+    cat.innerHTML = catDrawings[randomCat];
+
+    cat.style.left = Math.random() * 90 + "vw";
+
+    const size = 45 + Math.random() * 35;
+
+    cat.style.width = size + "px";
+    cat.style.height = size + "px";
+
+    cat.style.animationDuration =
+        (10 + Math.random() * 7) + "s";
+
+    document.body.appendChild(cat);
+
+    setTimeout(() => cat.remove(), 18000);
+}
+
+setInterval(createDoodleCat, 2200);
+
 </script>
 
 </body>
 </html>
-```
